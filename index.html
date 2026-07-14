@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mariam Jawad | Interactive Portfolio</title>
+    <style>
+        /* Global & Space Theme Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #0b0b1e; 
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 40px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+            color: #e0e0ff;
+            line-height: 1.7;
+            padding-bottom: 50px;
+        }
+
+        .neon-text-blue {
+            color: #00d2ff;
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+        }
+
+        .neon-text-purple {
+            color: #b5179e;
+            text-shadow: 0 0 10px rgba(181, 23, 158, 0.5);
+        }
+
+        header {
+            background: linear-gradient(180deg, #020208 0%, rgba(11, 11, 30, 0.8) 100%);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 2px solid #7209b7;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1.3rem;
+            color: #4cc9f0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: rgba(15, 15, 35, 0.75);
+            border: 1px solid rgba(114, 9, 183, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+            padding-bottom: 10px;
+        }
+
+        /* Interactive Form Styles */
+        .project-form {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 30px;
+            background: rgba(25, 25, 50, 0.4);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px dashed rgba(0, 210, 255, 0.4);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        label {
+            color: #4cc9f0;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            background: #0f0f2d;
+            border: 1px solid #7209b7;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #00d2ff;
+            box-shadow: 0 0 8px rgba(0, 210, 255, 0.5);
+        }
+
+        button {
+            background: linear-gradient(135deg, #7209b7, #b5179e);
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #b5179e, #00d2ff);
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+            transform: scale(1.02);
+        }
+
+        /* Project Display Grid */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .project-card {
+            background: linear-gradient(145deg, #131338, #1a1a4a);
+            border-left: 5px solid #00d2ff;
+            padding: 20px;
+            border-radius: 10px;
+            position: relative;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .project-card.pilot { border-left-color: #ff0054; }
+        .project-card.gaming { border-left-color: #b5179e; }
+        .project-card.school { border-left-color: #4cc9f0; }
+
+        .project-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3px 8px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            color: #ff6b6b;
+            border: none;
+            padding: 0;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .delete-btn:hover {
+            color: #ff0000;
+            background: none;
+            box-shadow: none;
+            transform: scale(1.2);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Existing Static Layout Styles */
+        .grid-3-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .card { background: rgba(25, 25, 50, 0.5); border: 1px solid rgba(0, 210, 255, 0.2); padding: 30px; border-radius: 15px; }
+        .card .icon { font-size: 3rem; margin-bottom: 15px; display: inline-block; }
+        .gaming-split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px; }
+        @media (max-width: 768px) { .gaming-split { grid-template-columns: 1fr; } }
+        .game-mode { background: rgba(5, 5, 15, 0.6); padding: 20px; border-radius: 10px; border-left: 4px solid #00d2ff; }
+        .game-mode.online { border-left-color: #b5179e; }
+        .pilot-section { background: linear-gradient(135deg, rgba(15, 15, 35, 0.9), rgba(114, 9, 183, 0.15)); border: 2px solid #00d2ff; text-align: center; }
+        footer { text-align: center; padding: 30px; color: #7a7a9a; font-size: 0.9rem; border-top: 1px solid rgba(114, 9, 183, 0.2); margin-top: 60px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="neon-text-blue">MARIAM JAWAD</h1>
+        <p>Grade 7 | Beaconhouse School System | Future Aviator & Gamer</p>
+    </header>
+
+    <div class="container">
+        
+        <section>
+            <h2 class="neon-text-purple">🌌 Mission Log: About Me</h2>
+            <p>Welcome to my corner of the digital universe! I am a 7th-grade student at Beaconhouse with a massive passion for exploration, speed, and technology. I don't just stay in one lane—I like to mix things up, whether I'm skating in the real world, discovering new hidden corners of the internet, or training my reflexes for my ultimate dream career.</p>
+        </section>
+
+        <section id="projects-section">
+            <h2 class="neon-text-blue">🚀 Interactive Project Launchpad</h2>
+            <p style="margin-bottom: 20px;">Have you built a cool game, finished a major Beaconhouse school assignment, or done research on aircraft? Add it to your timeline below!</p>
+            
+            <div class="project-form">
+                <div class="form-group">
+                    <label for="proj-title">Project Title</label>
+                    <input type="text" id="proj-title" placeholder="e.g., My First Scratch Game, Jet Flight Simulation Essay...">
+                </div>
+                <div class="form-group">
+                    <label for="proj-category">Mission Category</label>
+                    <select id="proj-category">
+                        <option value="school">School / Beaconhouse Work</option>
+                        <option value="gaming">Gaming & Tech</option>
+                        <option value="pilot">Aviation & Flight Training</option>
+                        <option value="other">Other Adventures</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="proj-desc">Project Details</label>
+                    <textarea id="proj-desc" rows="3" placeholder="Describe what you created or learned..."></textarea>
+                </div>
+                <button onclick="addNewProject()">Launch Project onto Portfolio</button>
+            </div>
+
+            <div class="project-grid" id="project-container">
+                </div>
+        </section>
+
+        <section class="pilot-section">
+            <h2 class="neon-text-blue">Future Flight Plan: Fighter Pilot</h2>
+            <p>My ultimate dream is to take to the skies as a <strong>Fighter Pilot</strong>. I've always been fascinated by high speeds, precision engineering, and supersonic jets. Breaking the sound barrier requires ultimate focus, quick reflexes, and bravery—traits I'm building every single day.</p>
+        </section>
+
+        <section>
+            <h2 class="neon-text-purple">📡 Galactic Interests</h2>
+            <div class="grid-3-col">
+                <div class="card">
+                    <span class="icon">🛹</span>
+                    <h3 class="neon-text-blue">Skating</h3>
+                    <p>Nothing beats the feeling of catching speed on wheels. Skating keeps me active, teaches me balance, and helps me clear my mind.</p>
+                </div>
+                <div class="card">
+                    <span class="icon">🌐</span>
+                    <h3 class="neon-text-blue">The Internet</h3>
+                    <p>The web is my portal to endless knowledge. I use the internet to research interesting topics, keep up with new technology, and discover how things work.</p>
+                </div>
+                <div class="card">
+                    <span class="icon">🌶️🍩</span>
+                    <h3 class="neon-text-blue">Sweet & Spicy</h3>
+                    <p>Just like my personality, my food taste is full of exciting contrasts! I love the fiery kick of spicy snacks balanced perfectly with delicious, sweet desserts.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="neon-text-blue">🎮 The Gaming Battle-Station</h2>
+            <div class="gaming-split">
+                <div class="game-mode">
+                    <h3>👥 In-Person Gaming</h3>
+                    <p>There's nothing quite like gathering around a screen with friends or family for local multiplayer games. The laughs, the high-fives, and friendly rivalries are unmatched.</p>
+                </div>
+                <div class="game-mode online">
+                    <h3>🌐 Online Multiplayer</h3>
+                    <p>Stepping into the global arena! Connecting online allows me to test my strategies, collaborate with teammates, and sharpen my fast-paced decision-making skills.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>System Status: Interactive | Designed by Mariam Jawad &copy; 2026</p>
+    </footer>
+
+    <script>
+        // Run this logic right when the page opens to load existing projects
+        document.addEventListener("DOMContentLoaded", loadSavedProjects);
+
+        function addNewProject() {
+            const titleInput = document.getElementById("proj-title");
+            const categoryInput = document.getElementById("proj-category");
+            const descInput = document.getElementById("proj-desc");
+
+            // Don't let users add an empty project
+            if (titleInput.value.trim() === "" || descInput.value.trim() === "") {
+                alert("Please fill in both the project title and details first!");
+                return;
+            }
+
+            // Create a project data object
+            const projectData = {
+                id: Date.now(),
+                title: titleInput.value,
+                category: categoryInput.value,
+                desc: descInput.value
+            };
+
+            // Save to memory storage
+            saveProjectToStorage(projectData);
+
+            // Draw on screen
+            createProjectCardOnScreen(projectData);
+
+            // Reset the form text inputs for the next entry
+            titleInput.value = "";
+            descInput.value = "";
+        }
+
+        function createProjectCardOnScreen(project) {
+            const container = document.getElementById("project-container");
+
+            // Create structural card element
+            const card = document.createElement("div");
+            card.classList.add("project-card", project.category);
+            card.setAttribute("data-id", project.id);
+
+            // Format category name for the visual tag
+            let categoryLabel = project.category === 'school' ? '🏫 School Assignment' : 
+                                project.category === 'gaming' ? '🎮 Gaming & Tech' : 
+                                project.category === 'pilot' ? '⚡ Aviation Mission' : '⭐ Adventure';
+
+            card.innerHTML = `
+                <button class="delete-btn" onclick="deleteProject(${project.id})">×</button>
+                <span class="project-tag">${categoryLabel}</span>
+                <h3 style="color: #fff; margin-bottom: 8px;">${project.title}</h3>
+                <p style="font-size: 0.95rem; color: #b3b3e6;">${project.desc}</p>
+            `;
+
+            container.appendChild(card);
+        }
+
+        // Saving to Local Storage Engine
+        function saveProjectToStorage(newProject) {
+            let projects = localStorage.getItem("mariam_projects") ? JSON.parse(localStorage.getItem("mariam_projects")) : [];
+            projects.push(newProject);
+            localStorage.setItem("mariam_projects", JSON.stringify(projects));
+        }
+
+        function loadSavedProjects() {
+            let projects = localStorage.getItem("mariam_projects") ? JSON.parse(localStorage.getItem("mariam_projects")) : [];
+            projects.forEach(project => {
+                createProjectCardOnScreen(project);
+            });
+        }
+
+        function deleteProject(id) {
+            // Remove from screen immediately
+            const card = document.querySelector(`[data-id="${id}"]`);
+            if (card) card.remove();
+
+            // Remove from background browser storage
+            let projects = JSON.parse(localStorage.getItem("mariam_projects"));
+            projects = projects.filter(p => p.id !== id);
+            localStorage.setItem("mariam_projects", JSON.stringify(projects));
+        }
+    </script>
+</body>
+</html>
